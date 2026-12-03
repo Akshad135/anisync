@@ -107,7 +107,7 @@ BarWidget {
   readonly property color colDim: Qt.darker(Commons.Color.foreground, 1.45)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
-  readonly property string userAgent: "OmarchyAniSync/1.2.3"
+  readonly property string userAgent: "OmarchyAniSync/1.2.4"
   readonly property string stateDir: Quickshell.env("HOME") + "/.local/state/omarchy/plugins/akshad135.anisync"
   readonly property string artworkDir: stateDir + "/artwork"
   readonly property string settingsFilePath: stateDir + "/settings.json"
