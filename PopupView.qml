@@ -4,6 +4,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "ReleaseLogic.js" as Logic
 
@@ -189,12 +190,12 @@ Item {
     }
   }
 
-  readonly property color colForeground: Color.foreground
-  readonly property color colAccent: Color.accent
-  readonly property color colDim: Qt.darker(Color.foreground, 1.4)
-  readonly property color colMuted: Qt.darker(Color.foreground, 1.7)
-  readonly property color colCardBg: Style.normalFillFor(Color.foreground, Color.accent)
-  readonly property color colBorder: Style.normalBorderFor(Color.foreground, Color.accent)
+  readonly property color colForeground: Commons.Color.foreground
+  readonly property color colAccent: Commons.Color.accent
+  readonly property color colDim: Qt.darker(Commons.Color.foreground, 1.4)
+  readonly property color colMuted: Qt.darker(Commons.Color.foreground, 1.7)
+  readonly property color colCardBg: Style.normalFillFor(Commons.Color.foreground, Commons.Color.accent)
+  readonly property color colBorder: Style.normalBorderFor(Commons.Color.foreground, Commons.Color.accent)
   readonly property string fontFamily: host && host.bar ? host.bar.fontFamily : Style.font.family
 
   implicitWidth: Style.space(430)
@@ -342,7 +343,7 @@ Item {
           radius: Style.cornerRadius
           color: root.isSettingsOpen 
             ? Util.alpha(colAccent, 0.35) 
-            : (settingsHover.containsMouse ? Util.alpha(Color.background, 0.8) : Util.alpha(Color.background, 0.45))
+            : (settingsHover.containsMouse ? Util.alpha(Commons.Color.background, 0.8) : Util.alpha(Commons.Color.background, 0.45))
           border.color: root.isSettingsOpen ? colAccent : (settingsHover.containsMouse ? colBorder : "transparent")
           border.width: 1
 
@@ -376,7 +377,7 @@ Item {
           width: Style.space(28)
           height: Style.space(28)
           radius: Style.cornerRadius
-          color: closeHover.containsMouse ? Util.alpha(Color.background, 0.8) : Util.alpha(Color.background, 0.45)
+          color: closeHover.containsMouse ? Util.alpha(Commons.Color.background, 0.8) : Util.alpha(Commons.Color.background, 0.45)
           border.color: closeHover.containsMouse ? colBorder : "transparent"
           border.width: 1
 

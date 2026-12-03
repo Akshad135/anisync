@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "ReleaseLogic.js" as Logic
 
@@ -101,9 +102,9 @@ BarWidget {
   }
 
   // ------------------------------------------------------------- Appearance
-  readonly property color colForeground: Color.foreground
-  readonly property color colAccent: Color.accent
-  readonly property color colDim: Qt.darker(Color.foreground, 1.45)
+  readonly property color colForeground: Commons.Color.foreground
+  readonly property color colAccent: Commons.Color.accent
+  readonly property color colDim: Qt.darker(Commons.Color.foreground, 1.45)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   readonly property string userAgent: "OmarchyAniSync/1.2.3"
@@ -1646,15 +1647,18 @@ BarWidget {
   }
 
   // ------------------------------------------------------------- Top Bar UI
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // Left/right bars get a square icon-only slot: the ticker needs a horizontal
+  // run of room and would clip in a bar only `barSize` wide. Hover still
+  // carries the ticker text.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? root.barSize : button.implicitHeight
   visible: button.visible
 
   WidgetButton {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: root.tickerMode === "icon" ? "󰵪" : (root.barIcon + (root.tickerText || "Anime"))
+    text: root.vertical || root.tickerMode === "icon" ? "󰵪" : (root.barIcon + (root.tickerText || "Anime"))
     tooltipText: {
       if (root.upcomingList && root.upcomingList.length > 0) {
         return Logic.formatShortTicker(root.upcomingList[0])
